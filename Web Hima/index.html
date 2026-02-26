@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIMADKV UNIKU | Desain Komunikasi Visual</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --neon-green: #bcf402;
+      --purple: #9a15e4;
+      --dark-purple: #2a1545;
+      --white: #ffffff;
+      --light-bg: #f0f7e6;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--white);
+      color: var(--dark-purple);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: var(--neon-green);
+      border-radius: 4px;
+    }
+
+    .section {
+      padding: 80px 5%;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .bg-white {
+      background-color: var(--white);
+    }
+    .bg-soft-green {
+      background: var(--light-bg);
+    }
+
+    /* NAVBAR */
+    nav {
+      background-color: var(--dark-purple);
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo img {
+      height: 45px;
+      width: auto;
+      cursor: pointer;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-menu li {
+      position: relative;
+    }
+    .nav-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.3s;
+    }
+    .nav-menu a:hover {
+      color: var(--neon-green);
+    }
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: var(--purple);
+      min-width: 220px;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      z-index: 10;
+      padding: 0.5rem 0;
+    }
+    .dropdown-content li {
+      list-style: none;
+    }
+    .dropdown-content a {
+      padding: 0.7rem 1.5rem;
+      color: var(--white);
+      border-left: 3px solid transparent;
+    }
+    .dropdown-content a:hover {
+      background-color: var(--dark-purple);
+      border-left-color: var(--neon-green);
+      color: var(--neon-green);
+    }
+    .nav-menu li:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* STATS */
+    .stats-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: var(--white);
+      border-radius: 40px;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(42,21,69,0.1);
+    }
+    .stat-item {
+      text-align: center;
+      flex: 1 1 150px;
+    }
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--purple);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 1rem;
+      color: var(--dark-purple);
+      font-weight: 500;
+      border-top: 2px solid var(--neon-green);
+      padding-top: 0.5rem;
+    }
+
+    /* PROFILE */
+    .profile-content {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .profile-text {
+      flex: 2;
+      min-width: 280px;
+    }
+    .profile-highlight {
+      background-color: var(--neon-green);
+      color: var(--dark-purple);
+      padding: 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      box-shadow: 10px 10px 0 var(--purple);
+      flex: 1;
+      min-width: 220px;
+    }
+
+    /* DIVISI cards */
+    .divisi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .divisi-card {
+      background: var(--white);
+      border-radius: 30px;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .divisi-card:hover {
+      transform: translateY(-10px);
+    }
+    .divisi-icon {
+      font-size: 3rem;
+      color: var(--purple);
+      margin-bottom: 1rem;
+    }
+    .divisi-card h3 {
+      color: var(--dark-purple);
+      margin-bottom: 0.5rem;
+    }
+    .divisi-card p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* PROKER */
+    .proker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .post-card {
+      background: var(--dark-purple);
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      position: relative;
+      aspect-ratio: 1/1;
+      cursor: pointer;
+      display: block;
+      text-decoration: none;
+      color: white;
+    }
+    .post-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: 0.3s;
+    }
+    .post-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, var(--dark-purple));
+      color: white;
+      padding: 1.5rem 1rem 1rem;
+      transform: translateY(100%);
+      transition: 0.3s;
+    }
+    .post-card:hover .post-overlay {
+      transform: translateY(0);
+    }
+    .post-card:hover img {
+      filter: brightness(0.6);
+    }
+    .post-overlay h4 {
+      font-size: 1.2rem;
+      color: var(--neon-green);
+    }
+
+    /* ARTIKEL */
+    .artikel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .artikel-item {
+      background: var(--white);
+      border-radius: 30px;
+      padding: 1.5rem;
+      border-left: 8px solid var(--purple);
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(42,21,69,0.05);
+    }
+    .artikel-item:hover {
+      transform: translateY(-5px);
+    }
+    .artikel-date {
+      font-size: 0.85rem;
+      color: var(--purple);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .artikel-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark-purple);
+    }
+    .read-more {
+      color: var(--neon-green);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .read-more:hover {
+      color: var(--purple);
+    }
+
+    /* Tombol Lihat Semua */
+    .btn-container {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+    .btn-lihat {
+      display: inline-block;
+      background-color: var(--purple);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s, transform 0.3s;
+      border: 2px solid transparent;
+    }
+    .btn-lihat:hover {
+      background-color: var(--neon-green);
+      color: var(--dark-purple);
+      transform: translateY(-3px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark-purple);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    .social-icons a {
+      color: var(--neon-green);
+      font-size: 1.8rem;
+      margin: 0 0.7rem;
+      transition: 0.3s;
+      display: inline-block;
+    }
+    .social-icons a:hover {
+      transform: scale(1.2);
+      color: var(--purple);
+    }
+
+    /* SUPER GRAPHIC stripes */
+    .super-graphic {
+      background: repeating-linear-gradient(45deg, var(--neon-green) 0px, var(--neon-green) 12px, var(--purple) 12px, var(--purple) 24px);
+      height: 20px;
+      width: 100%;
+    }
+
+    /* Animasi fade-up */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* mobile */
+    .menu-toggle {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: var(--dark-purple);
+        padding: 1rem;
+        border-radius: 20px;
+      }
+      .nav-menu.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+        font-size: 1.8rem;
+        color: var(--neon-green);
+        cursor: pointer;
+      }
+      .dropdown-content {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: transparent;
+        display: none;
+        margin-top: 0.5rem;
+        padding-left: 1rem;
+      }
+      .dropdown-content.show {
+        display: block;
+      }
+      .nav-menu li:hover .dropdown-content {
+        display: none;
+      }
+    }
+    html {
+      scroll-padding-top: 80px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="#home" class="logo">
+      <img src="logo-himadkv.png" alt="HIMADKV UNIKU">
+    </a>
+    <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#profile">Profil</a></li>
+      <li class="dropdown">
+        <a href="#" id="pengurus-link">Pengurus <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-content" id="dropdown-pengurus">
+          <li><a href="divisi-bph.html" target="_blank">BPH</a></li>
+          <li><a href="divisi-litbang.html" target="_blank">Litbang</a></li>
+          <li><a href="divisi-keorganisasian.html" target="_blank">Keorganisasian</a></li>
+          <li><a href="divisi-humas.html" target="_blank">Humas</a></li>
+          <li><a href="divisi-medinfo.html" target="_blank">Medinfo</a></li>
+          <li><a href="divisi-jasmani.html" target="_blank">Jasmani</a></li>
+          <li><a href="divisi-kerohanian.html" target="_blank">Kerohanian</a></li>
+          <li><a href="divisi-danus.html" target="_blank">Danus</a></li>
+        </ul>
+      </li>
+      <li><a href="#proker">Proker</a></li>
+      <li><a href="#artikel">Artikel</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero / Beranda -->
+  <section id="home" class="hero" style="background-image: url('assets/hero-banner.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    <div class="hero-overlay"></div>
+    <div class="hero-content"></div>
+  </section>
+
+  <!-- Profile Section -->
+  <section id="profile" class="section bg-white fade-up">
+    <h2>Profil</h2>
+    <div class="profile-content">
+      <div class="profile-text">
+        <p><strong>Himpunan Mahasiswa Desain Komunikasi Visual (HIMA DKV)</strong> Universitas Kuningan adalah organisasi kemahasiswaan yang menjadi wadah pengembangan diri, kreativitas, dan aspirasi mahasiswa DKV.</p>
+        <p>Kami berkomitmen untuk menciptakan lingkungan yang mendukung pertumbuhan skill desain, kolaborasi, dan pemikiran kritis mahasiswa.</p>
+      </div>
+      <div class="profile-highlight">
+        <i class="fas fa-lightbulb" style="font-size: 2rem;"></i>
+        <p>#DesainUntukSemua<br>#KreatifTanpaBatas</p>
+      </div>
+    </div>
+
+    <!-- VISI & MISI -->
+    <div style="margin-top: 3rem;">
+      <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--dark-purple);">Visi & Misi</h3>
+      <div style="background: var(--light-bg); padding: 2rem; border-radius: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+        <div style="margin-bottom: 2rem;">
+          <h4 style="color: var(--purple); font-size: 1.5rem; margin-bottom: 1rem; border-left: 5px solid var(--neon-green); padding-left: 1rem;">VISI</h4>
+          <p style="font-size: 1.1rem;">"Menjadikan Himpunan Mahasiswa Desain Komunikasi Visual sebagai wadah kegiatan dan aspirasi dari seluruh Mahasiswa Desain Komunikasi Visual demi tercapainya tujuan dan kesejahteraan bersama"</p>
+        </div>
+        <div>
+          <h4 style="color: var(--purple); font-size: 1.5rem; margin-bottom: 1rem; border-left: 5px solid var(--neon-green); padding-left: 1rem;">MISI</h4>
+          <ul style="list-style: none; padding-left: 0;">
+            <li style="margin-bottom: 1rem; padding-left: 1.8rem; position: relative;">
+              <span style="color: var(--neon-green); font-weight: bold; font-size: 1.3rem; position: absolute; left: 0; top: -2px;">•</span>
+              Mengoptimalkan fungsi HIMA DKV sebagai wadah pengembangan ide dan kreativitas mahasiswa Desain Komunikasi Visual baik skill, kreativitas maupun pengetahuan.
+            </li>
+            <li style="margin-bottom: 1rem; padding-left: 1.8rem; position: relative;">
+              <span style="color: var(--neon-green); font-weight: bold; font-size: 1.3rem; position: absolute; left: 0; top: -2px;">•</span>
+              Menjunjung tinggi sikap terbuka dan komunikatif baik lingkup internal maupun eksternal.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-container" style="margin-top: 3rem;">
+      <div class="stat-item">
+        <div class="stat-number">30+</div>
+        <div class="stat-label">Anggota Aktif</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Penghargaan</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">07</div>
+        <div class="stat-label">Tahun Berdiri</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">33+</div>
+        <div class="stat-label">Proyek</div>
+      </div>
+    </div>
+  </section>
+
+   <!-- Pengurus / Divisi (soft green background) -->
+  <section id="pengurus" class="section bg-soft-green fade-up">
+    <h2>Struktur Divisi</h2>
+    <p style="margin-bottom: 1rem;">Klik kartu divisi untuk melihat halaman detail masing-masing (akan terbuka di tab baru).</p>
+    <div class="divisi-grid">
+      <a href="divisi-bph.html" target="_blank" class="divisi-card">
+        <div class="divisi-icon"><i class="fas fa-users"></i></div>
+        <h3>BPH</h3>
+        <p>Badan Pengurus Harian</p>
+      </a>
+      <a href="divisi-litbang.html" target="_blank" class="divisi-card">
+        <div class="divisi-icon"><i class="fas fa-flask"></i></div>
+        <h3>Litbang</h3>
+        <p>Penelitian dan Pengembangan</p>
+      </a>
+      <a href="divisi-keorganisasian.html" target="_blank" class="divisi-card">
+        <div class="divisi-icon"><i class="fas fa-sitemap"></i></div>
+        <h3>Keorganisasian</h3>
+        <p>Manajemen organisasi</p>
+      </a>
+      <a href="divisi-humas.html" target="_blank" class="divisi-card">
+        <div class="divisi-icon"><i class="fas fa-handshake"></i></div>
+        <h3>Humas</h3>
+        <p>Hubungan Masyarakat</p>
+      </a>
+      <a href="divisi-medinfo.html" target="_blank" class="divisi-card">
+        <div class="divisi-icon"><i class="fas fa-laptop"></i></div>
+        <h3>Medinfo</h3>
+        <p>Media dan Informasi</p>
+      </a>
+      <a href="divisi-jasmani.html" target="_blank" class="divisi-card">
+        <div class="divisi-icon"><i class="fas fa-futbol"></i></div>
+        <h3>Jasmani</h3>
+        <p>Olahraga dan Kebugaran</p>
+      </a>
+      <a href="divisi-kerohanian.html" target="_blank" class="divisi-card">
+        <div class="divisi-icon"><i class="fas fa-mosque"></i></div>
+        <h3>Kerohanian</h3>
+        <p>Kegiatan keagamaan</p>
+      </a>
+      <a href="divisi-danus.html" target="_blank" class="divisi-card">
+        <div class="divisi-icon"><i class="fas fa-coins"></i></div>
+        <h3>Danus</h3>
+        <p>Dana dan Usaha</p>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- Pengurus Inti (Baru) -->
+  <section class="section bg-soft-green fade-up">
+    <h2>Struktur Kepengurusan Inti</h2>
+    <p style="margin-bottom: 2rem;">Periode 2025-2026</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+      <!-- Ketua -->
+      <div style="text-align: center; background: var(--white); border-radius: 30px; padding: 2rem 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--purple); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;"><i class="fas fa-crown"></i></div>
+        <h3 style="color: var(--dark-purple);">Imam Ihsani</h3>
+        <p style="color: var(--purple); font-weight: 600;">Ketua</p>
+        <p style="color: #555;">Mahasiswa DKV 2025</p>
+      </div>
+      <!-- Wakil Ketua -->
+      <div style="text-align: center; background: var(--white); border-radius: 30px; padding: 2rem 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--neon-green); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: var(--dark-purple); font-size: 2rem;"><i class="fas fa-user-tie"></i></div>
+        <h3 style="color: var(--dark-purple);">Fahrul Aditya</h3>
+        <p style="color: var(--purple); font-weight: 600;">Wakil Ketua</p>
+        <p style="color: #555;">Mahasiswa DKV 2025</p>
+      </div>
+      <!-- Sekretaris 1 -->
+      <div style="text-align: center; background: var(--white); border-radius: 30px; padding: 2rem 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--purple); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;"><i class="fas fa-pen"></i></div>
+        <h3 style="color: var(--dark-purple);">Juwiati Alwi</h3>
+        <p style="color: var(--purple); font-weight: 600;">Sekretaris 1</p>
+        <p style="color: #555;">Mahasiswa DKV 2025</p>
+      </div>
+      <!-- Sekretaris 2 -->
+      <div style="text-align: center; background: var(--white); border-radius: 30px; padding: 2rem 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--neon-green); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: var(--dark-purple); font-size: 2rem;"><i class="fas fa-pen-fancy"></i></div>
+        <h3 style="color: var(--dark-purple);">Masbina Ajeng</h3>
+        <p style="color: var(--purple); font-weight: 600;">Sekretaris 2</p>
+        <p style="color: #555;">Mahasiswa DKV 2025</p>
+      </div>
+      <!-- Bendahara 1 -->
+      <div style="text-align: center; background: var(--white); border-radius: 30px; padding: 2rem 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--purple); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;"><i class="fas fa-coins"></i></div>
+        <h3 style="color: var(--dark-purple);">Nilna Alminah</h3>
+        <p style="color: var(--purple); font-weight: 600;">Bendahara 1</p>
+        <p style="color: #555;">Mahasiswa DKV 2025</p>
+      </div>
+      <!-- Bendahara 2 -->
+      <div style="text-align: center; background: var(--white); border-radius: 30px; padding: 2rem 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--neon-green); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: var(--dark-purple); font-size: 2rem;"><i class="fas fa-wallet"></i></div>
+        <h3 style="color: var(--dark-purple);">Aghfa Oktaviana</h3>
+        <p style="color: var(--purple); font-weight: 600;">Bendahara 2</p>
+        <p style="color: #555;">Mahasiswa DKV 2025</p>
+      </div>
+    </div>
+    <p style="margin-top: 2rem; text-align: center; color: var(--purple); font-style: italic;">Klik kartu divisi di bawah untuk melihat anggota lengkap per divisi</p>
+  </section>
+
+  <!-- Super Graphic line (neon & purple) -->
+  <div class="super-graphic"></div>
+
+  <!-- Proker (Program Kerja) dengan link Instagram -->
+  <section id="proker" class="section bg-white fade-up">
+    <h2>Program Kerja</h2>
+    <p>Klik postingan untuk melihat detail di Instagram (contoh link).</p>
+    <div class="proker-grid">
+      <a href="https://www.instagram.com/p/DT2o8zpE9hq/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" class="post-card">
+        <img src="assets/pamerun.webp" alt="Proker 1">
+        <div class="post-overlay">
+          <h4>Pamerun</h4>
+          <p>23 Januari 2025 @himadkv.uniku</p>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/p/DUhzqWYk1BH/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" class="post-card">
+        <img src="assets/futsal.jpg" alt="Proker 2">
+        <div class="post-overlay">
+          <h4>Futsal</h4>
+          <p>23 Febuari 2025 @himadkv.uniku</p>
+        </div>
+      </a>
+      <a href="https://instagram.com/p/example3" target="_blank" class="post-card">
+        <img src="assets/pamerun.webp" alt="Proker 3">
+        <div class="post-overlay">
+          <h4>Hunting Foto Bareng</h4>
+          <p>5 Des • @himadkv_uniku</p>
+        </div>
+      </a>
+      <a href="https://instagram.com/p/example4" target="_blank" class="post-card">
+        <img src="assets/proker4.jpg" alt="Proker 4">
+        <div class="post-overlay">
+          <h4>DKV Mengabdi</h4>
+          <p>Jan 2025 • @himadkv_uniku</p>
+        </div>
+      </a>
+    </div>
+    <div class="btn-container">
+      <a href="semua-proker.html" class="btn-lihat">Lihat Semua Proker</a>
+    </div>
+  </section>
+
+  <!-- Artikel -->
+  <section id="artikel" class="section bg-soft-green fade-up">
+    <h2>Artikel & Berita</h2>
+    <div class="artikel-grid">
+      <div class="artikel-item">
+        <div class="artikel-date">15 Oktober 2024</div>
+        <div class="artikel-title">HIMADKV Raih Juara 1 Lomba Desain Nasional</div>
+        <div class="artikel-excerpt">Tim mahasiswa DKV UNIKU berhasil membawa pulang piala bergengsi...</div>
+        <a href="#" class="read-more">Baca <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="artikel-item">
+        <div class="artikel-date">2 November 2024</div>
+        <div class="artikel-title">Open Recruitment Anggota Baru 2025</div>
+        <div class="artikel-excerpt">Bergabunglah dan kembangkan potensi visualmu bersama kami...</div>
+        <a href="#" class="read-more">Baca <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="artikel-item">
+        <div class="artikel-date">20 November 2024</div>
+        <div class="artikel-title">Seminar Desain: "Tren Visual 2025"</div>
+        <div class="artikel-excerpt">Pembicara dari industri kreatif akan berbagi wawasan...</div>
+        <a href="#" class="read-more">Baca <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="btn-container">
+      <a href="semua-berita.html" class="btn-lihat">Lihat Semua Berita</a>
+    </div>
+  </section>
+
+  <!-- Footer dengan Form Kontak (Fungsional) -->
+  <footer>
+    <div style="max-width: 500px; margin: 0 auto 2rem auto; text-align: left;">
+      <h3 style="color: var(--neon-green); margin-bottom: 1rem;">Hubungi Kami</h3>
+      <form action="https://formspree.io/f/your_form_id" method="POST">
+        <input type="email" name="email" placeholder="Email Anda" required style="width: 100%; padding: 0.8rem; border-radius: 40px; border: none; margin-bottom: 1rem; font-family: 'Poppins';">
+        <textarea name="message" placeholder="Pesan" rows="3" required style="width: 100%; padding: 0.8rem; border-radius: 20px; border: none; margin-bottom: 1rem; font-family: 'Poppins';"></textarea>
+        <button type="submit" style="background: var(--neon-green); color: var(--dark-purple); border: none; padding: 0.8rem 2rem; border-radius: 40px; font-weight: 600; cursor: pointer;">Kirim Pesan</button>
+      </form>
+      <p style="color: #aaa; font-size: 0.8rem; margin-top: 0.5rem;">*Pesan akan terkirim ke email kami (menggunakan Formspree)</p>
+    </div>
+    <div class="social-icons">
+      <a href="https://instagram.com/himadkv.uniku" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@himadkv.uniku?is_from_webapp=1&sender_device=pc"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <p>&copy;Copyright 2026 HIMA DKV UNIKU | All Rights Reserved</p>
+    <p style="font-family: 'Luckiest Guy'; color: var(--neon-green);">#KreatifTakTerbatas</p>
+  </footer>
+
+  <!-- Modal Container -->
+  <div id="modalArtikel" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center;" onclick="if(event.target===this) closeModal()">
+    <div style="background: white; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; border-radius: 20px; padding: 2rem; position: relative; color: var(--dark-purple);">
+      <span onclick="closeModal()" style="position: absolute; top: 10px; right: 20px; font-size: 2rem; cursor: pointer; color: #aaa;">&times;</span>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Data artikel lengkap
+    const artikelLengkap = {
+      "HIMADKV Raih Juara 1 Lomba Desain Nasional": "Tim mahasiswa DKV UNIKU berhasil meraih juara 1 dalam lomba desain nasional yang diselenggarakan di Bandung. Karya mereka mengangkat tema kebudayaan lokal dengan sentuhan modern. Selamat kepada tim! Prestasi ini membuktikan bahwa mahasiswa DKV UNIKU mampu bersaing di tingkat nasional.",
+      "Open Recruitment Anggota Baru 2025": "HIMA DKV membuka kesempatan bagi mahasiswa DKV angkatan 2025 untuk bergabung. Pendaftaran dibuka dari 1-15 Maret 2025. Persiapkan portfoliomu dan jadilah bagian dari keluarga besar HIMA DKV! Informasi lebih lanjut dapat dilihat di media sosial kami.",
+      "Seminar Desain: Tren Visual 2025": "Seminar desain dengan tema 'Tren Visual 2025' akan menghadirkan pembicara dari industri kreatif. Acara digelar pada 20 November 2024 di Aula FKOM. Gratis untuk mahasiswa DKV. Dapatkan wawasan terbaru tentang dunia desain dan networking dengan praktisi."
+    };
+
+    const modal = document.getElementById('modalArtikel');
+    const modalContent = document.getElementById('modalContent');
+
+    function openModal(content) {
+      modalContent.innerHTML = content;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+    }
+
+    // Tangani klik tombol baca
+    document.querySelectorAll('.read-more').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const artikelItem = this.closest('.artikel-item');
+        const judul = artikelItem.querySelector('.artikel-title').innerText;
+        const isi = artikelLengkap[judul] || 'Konten artikel belum tersedia.';
+        openModal(`
+          <h3 style="color: var(--purple); margin-bottom: 1rem;">${judul}</h3>
+          <p style="margin-bottom: 1rem; line-height: 1.6;">${isi}</p>
+          <p><small>Ditulis oleh: Admin HIMA DKV</small></p>
+        `);
+      });
+    });
+
+    // Mobile menu toggle
+    const toggle = document.getElementById('mobile-menu');
+    const menu = document.getElementById('nav-menu');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        menu.classList.toggle('active');
+      });
+    }
+
+    // Dropdown mobile
+    const pengurusLink = document.getElementById('pengurus-link');
+    const dropdown = document.getElementById('dropdown-pengurus');
+    if (pengurusLink && dropdown) {
+      pengurusLink.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          dropdown.classList.toggle('show');
+        }
+      });
+    }
+
+    // Animasi fade-up saat scroll
+    const faders = document.querySelectorAll('.fade-up');
+    const appearOptions = { threshold: 0.2, rootMargin: '0px 0px -50px 0px' };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  </script>
+</body>
+</html>

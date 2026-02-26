@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPH | HIMADKV UNIKU</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --neon-green: #bcf402;
+      --purple: #9a15e4;
+      --dark-purple: #2a1545;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--white);
+      color: var(--dark-purple);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 80px 5%;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* NAVBAR */
+    nav {
+      background-color: var(--dark-purple);
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo img {
+      height: 45px;
+      width: auto;
+      cursor: pointer;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-menu a:hover {
+      color: var(--neon-green);
+    }
+
+    .back-home {
+      color: var(--neon-green);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+    .back-home:hover {
+      color: var(--purple);
+    }
+
+     /* FOOTER */
+    footer {
+      background: var(--dark-purple);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    .social-icons a {
+      color: var(--neon-green);
+      font-size: 1.8rem;
+      margin: 0 0.7rem;
+      transition: 0.3s;
+      display: inline-block;
+    }
+    .social-icons a:hover {
+      transform: scale(1.2);
+      color: var(--purple);
+    }
+
+    /* KONTEN KHUSUS DIVISI */
+    .divisi-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .divisi-header h1 {
+      font-size: 3rem;
+      color: var(--purple);
+    }
+    .divisi-icon-large {
+      font-size: 5rem;
+      color: var(--neon-green);
+      margin-bottom: 1rem;
+    }
+
+    .divisi-content {
+      background: var(--light-bg);
+      border-radius: 30px;
+      padding: 3rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .divisi-content h2 {
+      color: var(--dark-purple);
+      border-left: 6px solid var(--neon-green);
+      padding-left: 1rem;
+      margin: 2rem 0 1rem;
+    }
+    .divisi-content h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .program-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .program-list li {
+      margin-bottom: 1rem;
+      padding-left: 1.8rem;
+      position: relative;
+    }
+    .program-list li::before {
+      content: "▹";
+      color: var(--neon-green);
+      font-size: 1.3rem;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+
+    footer {
+      background: var(--dark-purple);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html" class="logo">
+      <img src="logo-himadkv.png" alt="HIMADKV UNIKU">
+    </a>
+    <ul class="nav-menu">
+      <li><a href="index.html#home">Beranda</a></li>
+      <li><a href="index.html#profile">Profil</a></li>
+      <li><a href="index.html#pengurus">Pengurus</a></li>
+      <li><a href="index.html#proker">Proker</a></li>
+      <li><a href="index.html#artikel">Artikel</a></li>
+    </ul>
+  </nav>
+
+  <section class="section">
+    <a href="index.html#pengurus" class="back-home"><i class="fas fa-arrow-left"></i> Kembali ke Pengurus</a>
+    <div class="divisi-header">
+      <div class="divisi-icon-large"><i class="fas fa-flask"></i></div>
+      <h1>Divisi Litbang</h1>
+      <p style="color: var(--purple); font-size:1.2rem;">Penelitian dan Pengembangan</p>
+    </div>
+    <div class="divisi-content">
+      <h2>Tentang Divisi</h2>
+      <p>Litbang bertugas melakukan riset, pengembangan ide, dan inovasi di bidang desain. Divisi ini juga bertanggung jawab dalam menyusun program kerja berbasis data dan kebutuhan mahasiswa.</p>
+      <h2>Struktur Divisi</h2>
+      <ul class="program-list">
+        <li><strong>Koordinator:</strong> Fajar Yanuar Fadillah</li>
+        <li><strong>Anggota:</strong></li>
+        <li>Yandi Rizky Rahman</li>
+        <li>Zahra Naichila Rahayu</li>
+        <li>Raka Priyandhika Lewanda</li>
+        <li>Lui Cahyani</li>
+        <li>Arbela Tribuana</li>
+        <li>Indri</li>
+      </ul>
+    </div>
+  </section>
+ <!-- Footer -->
+  <footer>
+    <div class="social-icons">
+      <a href="https://instagram.com/himadkv.uniku" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@himadkv.uniku?is_from_webapp=1&sender_device=pc"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <p>&copy;Copyright 2026 HIMA DKV UNIKU | All Rights Reserved</p>
+    <p style="font-family: 'Luckiest Guy'; color: var(--neon-green);">#KreatifTakTerbatas</p>
+  </footer>
+</body>
+</html>
